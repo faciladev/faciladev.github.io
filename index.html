@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fasil Hailu · Salesforce data and integration</title>
+<meta name="description" content="Fasil Hailu connects the systems organizations run on and makes the data inside Salesforce worth trusting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --ground:#F3F5F4;
+  --surface:#FFFFFF;
+  --ink:#15232D;
+  --muted:#4B5A63;
+  --line:#CBD3D2;
+  --pipe:#1E6F5C;
+  --pipe-soft:#D7E8E2;
+  --signal:#A86A00;
+  --focus:#1E6F5C;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#121A1F;
+    --surface:#18232A;
+    --ink:#E7EDEC;
+    --muted:#A9B6B9;
+    --line:#2E3D45;
+    --pipe:#5FC2A6;
+    --pipe-soft:#1F3A33;
+    --signal:#E2A93B;
+    --focus:#5FC2A6;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --ground:#121A1F;
+  --surface:#18232A;
+  --ink:#E7EDEC;
+  --muted:#A9B6B9;
+  --line:#2E3D45;
+  --pipe:#5FC2A6;
+  --pipe-soft:#1F3A33;
+  --signal:#E2A93B;
+  --focus:#5FC2A6;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size:1.0625rem;
+  line-height:1.6;
+}
+a{color:var(--pipe);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;line-height:1.15;margin:0}
+p{margin:0 0 1rem;max-width:38rem}
+
+/* Header */
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.5rem 0}
+.name{font-weight:600;font-size:1.0625rem;color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.95rem;padding:.5rem 0}
+.top nav a:hover{color:var(--ink)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;padding:3rem 0 4.5rem}
+.hero h1{font-size:clamp(2.25rem,5vw,3.6rem);font-weight:600;letter-spacing:-.01em;max-width:16ch}
+.hero .lede{font-size:1.2rem;color:var(--muted);margin-top:1.25rem}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.75rem 1.25rem;border-radius:6px;font:inherit;font-weight:500;text-decoration:none;cursor:pointer;border:2px solid var(--pipe)}
+.btn.primary{background:var(--pipe);color:var(--ground)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--pipe)}
+.btn.ghost:hover{background:var(--pipe-soft)}
+
+/* Diagram */
+.diagram{width:100%;height:auto;display:block}
+.diagram .node rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.diagram .node text{fill:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px}
+.diagram .hub rect{fill:var(--pipe);stroke:var(--pipe)}
+.diagram .hub text{fill:var(--ground);font-weight:600;font-size:17px}
+.diagram .ai rect{stroke:var(--signal);stroke-width:2}
+.diagram .pipe{fill:none;stroke:var(--pipe);stroke-width:2.5;stroke-linecap:round}
+.diagram .flow{fill:none;stroke:var(--pipe);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 14;opacity:.0}
+@media (prefers-reduced-motion: no-preference){
+  .diagram .flow{animation:flow 2.4s linear 0.4s 3 forwards}
+  @keyframes flow{
+    0%{opacity:1;stroke-dashoffset:60}
+    90%{opacity:1}
+    100%{opacity:0;stroke-dashoffset:0}
+  }
+}
+.diagram-caption{font-size:.9rem;color:var(--muted);margin-top:.75rem}
+
+/* Sections */
+section.block{padding:4rem 0;border-top:1px solid var(--line)}
+.block h2{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:600;margin-bottom:1.25rem}
+.two{display:grid;grid-template-columns:16rem 1fr;gap:2.5rem}
+.two h2{margin-bottom:0}
+
+.help{display:grid;gap:2rem}
+.help h3{font-size:1.3rem;font-weight:600;margin-bottom:.5rem}
+.help p{color:var(--muted);margin:0}
+
+.work{list-style:none;margin:0;padding:0;display:grid;gap:1.75rem}
+.work h3{font-size:1.2rem;font-weight:600;margin-bottom:.35rem}
+.work p{color:var(--muted);margin:0}
+
+.heading-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.heading-list li{border:1.5px solid var(--line);border-radius:999px;padding:.4rem .9rem;font-size:.95rem;background:var(--surface)}
+.certs{margin-top:1.5rem;color:var(--muted)}
+.certs strong{color:var(--ink);font-weight:600}
+
+/* Form */
+form{display:grid;gap:1.25rem;max-width:40rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+label{display:block;font-weight:500;margin-bottom:.35rem}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:.9rem}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:6px;padding:.7rem .8rem;min-height:48px}
+textarea{min-height:6rem;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.form-note{font-size:.9rem;color:var(--muted)}
+.status{font-size:.95rem;min-height:1.5em}
+.status.error{color:var(--signal)}
+.direct{margin-top:2.5rem;display:flex;gap:1.5rem;flex-wrap:wrap}
+.direct a{font-weight:500}
+
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+
+@media (max-width: 820px){
+  .hero{grid-template-columns:1fr;padding-top:1.5rem;gap:2rem}
+  .two{grid-template-columns:1fr;gap:1.25rem}
+  .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#top">Fasil Hailu</a>
+    <nav aria-label="Main">
+      <a href="#help">What I help with</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Get in touch</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <h1>I connect the systems your organization runs on, and make the data inside them worth trusting.</h1>
+        <p class="lede">I'm a Salesforce data and integration specialist, working remotely from Addis Ababa with organizations in the US and beyond.</p>
+        <div class="actions">
+          <a class="btn primary" href="#contact">Tell me about your project</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/fasilhailu" target="_blank" rel="noopener">View my LinkedIn</a>
+        </div>
+      </div>
+
+      <figure style="margin:0">
+        <svg class="diagram" viewBox="0 0 520 400" role="img" aria-label="Diagram: forms, payments, website and other systems feed into Salesforce, which feeds reports and AI agents.">
+          <!-- pipes -->
+          <path class="pipe" d="M150 60 C 220 60, 220 200, 260 200"/>
+          <path class="pipe" d="M150 140 C 210 140, 210 200, 260 200"/>
+          <path class="pipe" d="M150 260 C 210 260, 210 200, 260 200"/>
+          <path class="pipe" d="M150 340 C 220 340, 220 200, 260 200"/>
+          <path class="pipe" d="M380 200 C 420 200, 410 130, 450 130"/>
+          <path class="pipe" d="M380 200 C 420 200, 410 270, 450 270"/>
+          <!-- flowing pulses -->
+          <path class="flow" d="M150 60 C 220 60, 220 200, 260 200"/>
+          <path class="flow" d="M150 140 C 210 140, 210 200, 260 200"/>
+          <path class="flow" d="M150 260 C 210 260, 210 200, 260 200"/>
+          <path class="flow" d="M150 340 C 220 340, 220 200, 260 200"/>
+          <path class="flow" d="M380 200 C 420 200, 410 130, 450 130"/>
+          <path class="flow" d="M380 200 C 420 200, 410 270, 450 270"/>
+          <!-- sources -->
+          <g class="node"><rect x="10" y="38" width="140" height="44" rx="6"/><text x="80" y="65" text-anchor="middle">Forms</text></g>
+          <g class="node"><rect x="10" y="118" width="140" height="44" rx="6"/><text x="80" y="145" text-anchor="middle">Payments</text></g>
+          <g class="node"><rect x="10" y="238" width="140" height="44" rx="6"/><text x="80" y="265" text-anchor="middle">Website</text></g>
+          <g class="node"><rect x="10" y="318" width="140" height="44" rx="6"/><text x="80" y="345" text-anchor="middle">Other systems</text></g>
+          <!-- hub -->
+          <g class="node hub"><rect x="260" y="172" width="120" height="56" rx="8"/><text x="320" y="206" text-anchor="middle">Salesforce</text></g>
+          <!-- outputs -->
+          <g class="node"><rect x="440" y="108" width="76" height="44" rx="6"/><text x="478" y="135" text-anchor="middle">Reports</text></g>
+          <g class="node ai"><rect x="440" y="248" width="76" height="44" rx="6"/><text x="478" y="275" text-anchor="middle">AI agents</text></g>
+        </svg>
+        <figcaption class="diagram-caption">Clean connections in, trustworthy data out. That's the whole job.</figcaption>
+      </figure>
+    </section>
+
+    <section class="block two" aria-labelledby="about-h">
+      <h2 id="about-h">About me</h2>
+      <div>
+        <p>For the past few years I've worked as a contractor for a US-based nonprofit, building and maintaining the Salesforce systems behind its programs: online applications, the integrations that feed them, and the data that leadership relies on for decisions.</p>
+        <p>Before that I built software products, including a mobile-money payment integration with M-PESA. That's where I learned that most system problems are really connection problems: data arrives late, arrives twice, or arrives wrong.</p>
+        <p>Today I focus on the layer most projects underestimate. With AI agents arriving in every CRM, the organizations that benefit will be the ones whose data is connected, clean and governed first.</p>
+      </div>
+    </section>
+
+    <section class="block two" id="help" aria-labelledby="help-h">
+      <h2 id="help-h">What I help with</h2>
+      <div class="help">
+        <div>
+          <h3>Integrations that don't break quietly</h3>
+          <p>Designing, building and reviewing connections between Salesforce and your other tools, including web applications, forms and payment systems, using MuleSoft or native APIs. If an existing integration fails without anyone noticing, I'll find out why and make it reliable.</p>
+        </div>
+        <div>
+          <h3>Migrations that arrive complete</h3>
+          <p>Moving nonprofits from NPSP to Nonprofit Cloud, and moving organizations off legacy systems into Salesforce, with the mapping, cleanup and validation that make sure every record lands where it should.</p>
+        </div>
+        <div>
+          <h3>One view of every person with Data 360</h3>
+          <p>Implementing Data 360 (formerly Data Cloud) to bring data from different systems together into unified profiles your teams, reports and AI tools can use.</p>
+        </div>
+        <div>
+          <h3>Data you can trust</h3>
+          <p>Measuring the real state of your data, then fixing duplicate records, broken intake, and unclear ownership, with checks that stop the same problems from coming back.</p>
+        </div>
+        <div>
+          <h3>Salesforce for nonprofits</h3>
+          <p>Application workflows, program and donor data, and the automation that connects them, built by someone who has done this work day to day.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block two" id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Recent work</h2>
+      <div>
+        <ul class="work">
+          <li>
+            <h3>Data quality and security program, US nonprofit</h3>
+            <p>Leading the organization's data management goal: measuring a duplicate and data-quality baseline in Salesforce, then designing the fixes, rules and governance to raise it.</p>
+          </li>
+          <li>
+            <h3>NPSP to Nonprofit Cloud migration</h3>
+            <p>A full migration from the Nonprofit Success Pack to Nonprofit Cloud, covering data, configuration and the processes built on top of them.</p>
+          </li>
+          <li>
+            <h3>Legacy system to Salesforce migration</h3>
+            <p>A full move from a legacy system into Salesforce, from data mapping through cleanup to go-live.</p>
+          </li>
+          <li>
+            <h3>Data 360 implementation</h3>
+            <p>Implemented Data 360 (formerly Data Cloud) to unify data from multiple sources in Salesforce.</p>
+          </li>
+          <li>
+            <h3>Salesforce integrations with web applications</h3>
+            <p>Connected Salesforce with web applications so data moves between them automatically instead of by hand.</p>
+          </li>
+          <li>
+            <h3>Online application cycles in Salesforce</h3>
+            <p>Running annual application cycles end to end, from FormAssembly forms through Apex automation to the records staff review.</p>
+          </li>
+          <li>
+            <h3>Open builds on GitHub</h3>
+            <p>Practical tools for Salesforce data and integration work, published as I build them. <a href="https://github.com/faciladev" target="_blank" rel="noopener">See them on GitHub</a>.</p>
+          </li>
+        </ul>
+        <div style="margin-top:2.5rem">
+          <h3 style="font-size:1.2rem;font-weight:600;margin-bottom:.75rem">Where I'm heading</h3>
+          <ul class="heading-list" aria-label="Focus areas">
+            <li>Data architecture</li>
+            <li>Integration architecture</li>
+            <li>Data readiness for AI agents</li>
+          </ul>
+          <p class="certs"><strong>MuleSoft Certified Developer.</strong> Currently pursuing Salesforce architect certifications.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block two" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Get in touch</h2>
+      <div>
+        <p>Tell me a little about what you're working on. A few honest answers help me reply with something useful, not a sales pitch.</p>
+        <form id="contact-form" novalidate>
+          <div class="row">
+            <div>
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" autocomplete="name" required>
+            </div>
+            <div>
+              <label for="f-org">Organization</label>
+              <input id="f-org" name="org" autocomplete="organization">
+            </div>
+          </div>
+          <div>
+            <label for="f-goal">What are you trying to achieve?</label>
+            <textarea id="f-goal" name="goal" required></textarea>
+          </div>
+          <div>
+            <label for="f-block">What's getting in the way?</label>
+            <textarea id="f-block" name="block"></textarea>
+          </div>
+          <div>
+            <label for="f-tried">What have you tried so far? <span class="hint">Optional</span></label>
+            <textarea id="f-tried" name="tried"></textarea>
+          </div>
+          <div>
+            <label for="f-when">When would you like to start?</label>
+            <select id="f-when" name="when">
+              <option value="">Choose one</option>
+              <option>As soon as possible</option>
+              <option>In the next 1 to 3 months</option>
+              <option>Later this year</option>
+              <option>Just exploring for now</option>
+            </select>
+          </div>
+          <div>
+            <button class="btn primary" type="submit">Send by email</button>
+            <p class="form-note" style="margin-top:.6rem">This opens your email app with your answers filled in, ready to send.</p>
+            <p class="status" id="f-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="direct">
+          <a href="mailto:email.fasilhailu@gmail.com">email.fasilhailu@gmail.com</a>
+          <a href="https://www.linkedin.com/in/fasilhailu" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/faciladev" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="form-note" style="margin-top:1.25rem">Based in Addis Ababa (GMT+3). My afternoons overlap with US East Coast mornings and most of the UK workday.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Fasil Hailu · Salesforce data and integration</footer>
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('contact-form');
+  var status = document.getElementById('f-status');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = function(id){ return (document.getElementById(id).value || '').trim(); };
+    var name = v('f-name'), goal = v('f-goal');
+    if(!name || !goal){
+      status.className = 'status error';
+      status.textContent = 'Add your name and what you’re trying to achieve, then try again.';
+      (name ? document.getElementById('f-goal') : document.getElementById('f-name')).focus();
+      return;
+    }
+    var org = v('f-org');
+    var body =
+      'Name: ' + name + '\n' +
+      'Organization: ' + (org || '-') + '\n\n' +
+      'What I’m trying to achieve:\n' + goal + '\n\n' +
+      'What’s getting in the way:\n' + (v('f-block') || '-') + '\n\n' +
+      'What I’ve tried so far:\n' + (v('f-tried') || '-') + '\n\n' +
+      'When I’d like to start: ' + (v('f-when') || '-');
+    var subject = 'Project enquiry from ' + name + (org ? ' (' + org + ')' : '');
+    var href = 'mailto:email.fasilhailu@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    status.className = 'status';
+    status.textContent = 'Opening your email app…';
+    window.location.href = href;
+  });
+})();
+</script>
+</body>
+</html>
