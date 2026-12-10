@@ -14,8 +14,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#2B6E5B" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111A20" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#2D5E94" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
 <script>try{var s=localStorage.getItem("theme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,21 +26,21 @@
    page and the quiz are two views of one page; Start swaps between them. */
 :root{
   color-scheme: light;
-  --bg:#F3F5F4;
+  --bg:#F4F6F9;
   --surface:#FFFFFF;
-  --band:#DFE8E5;
-  --navy:#16212A;
-  --ink:#15212B;
-  --muted:#56636B;
-  --line:#D3DCD9;
-  --green:#2B6E5B;
-  --green-hover:#235C4C;
-  --green-soft:#E1ECE8;
-  --chip:#E3EAE8;
-  --green-text:#2B6E5B;
-  --badge-line:#9FB5AE;
-  --rail:#B7C7C2;
-  --fill:#9AABB1;
+  --band:#E2E8F0;
+  --navy:#13233A;
+  --ink:#14202E;
+  --muted:#55627A;
+  --line:#D3DBE6;
+  --green:#2D5E94;
+  --green-hover:#244D7B;
+  --green-soft:#E1E9F3;
+  --chip:#E4EAF2;
+  --green-text:#2D5E94;
+  --badge-line:#A3B5CC;
+  --rail:#B8C5D6;
+  --fill:#9AA8BC;
   --shadow:0 1px 3px rgb(20 33 43 / .08), 0 10px 30px -18px rgb(20 33 43 / .3);
   --head:"IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
   --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -49,19 +49,19 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --bg:#111A20;
-    --surface:#18232B;
-    --band:#172128;
-    --navy:#0B1115;
+    --bg:#0F1724;
+    --surface:#16202F;
+    --band:#141D2B;
+    --navy:#0A101A;
     --ink:#E4EBEE;
     --muted:#9BAAB1;
-    --line:#2B3943;
-    --green:#2B6E5B;
-    --green-hover:#33826B;
-    --green-soft:#1B362E;
-    --chip:#24323B;
-    --green-text:#6CC5A6;
-    --badge-line:#4A6460;
+    --line:#29364A;
+    --green:#2D5E94;
+    --green-hover:#376DA8;
+    --green-soft:#1A2B44;
+    --chip:#223047;
+    --green-text:#8DB7EA;
+    --badge-line:#46597A;
     --rail:#3A4C55;
     --fill:#5E717A;
     --shadow:0 1px 3px rgb(0 0 0 / .3);
@@ -69,19 +69,19 @@
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --bg:#111A20;
-  --surface:#18232B;
-  --band:#172128;
-  --navy:#0B1115;
+  --bg:#0F1724;
+  --surface:#16202F;
+  --band:#141D2B;
+  --navy:#0A101A;
   --ink:#E4EBEE;
   --muted:#9BAAB1;
-  --line:#2B3943;
-  --green:#2B6E5B;
-  --green-hover:#33826B;
-  --green-soft:#1B362E;
-  --chip:#24323B;
-  --green-text:#6CC5A6;
-  --badge-line:#4A6460;
+  --line:#29364A;
+  --green:#2D5E94;
+  --green-hover:#376DA8;
+  --green-soft:#1A2B44;
+  --chip:#223047;
+  --green-text:#8DB7EA;
+  --badge-line:#46597A;
   --rail:#3A4C55;
   --fill:#5E717A;
   --shadow:0 1px 3px rgb(0 0 0 / .3);
@@ -150,7 +150,7 @@ p{margin:0 0 1rem}
 .tile-get{background:var(--green);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem}
 .tile-get .label{color:#fff}
 .tile-get h3{font-size:2rem}
-.tile-get p{margin:0;color:#E3EFEB}
+.tile-get p{margin:0;color:#E3EBF5}
 
 /* Bands and sections */
 .band{background:var(--band)}
@@ -172,12 +172,12 @@ section.block{padding:6rem 0}
 /* How it works */
 .how-grid{display:grid;grid-template-columns:2fr 3fr;gap:4rem;align-items:center}
 .how-tile{background:var(--navy);border-radius:2px;padding:2rem;color:#E8EEF0;min-height:26rem;display:flex;flex-direction:column;justify-content:flex-end}
-.how-tile .label{color:#9FB5AE}
+.how-tile .label{color:#A3B5CC}
 .how-tile .scorebars{display:grid;gap:.9rem;margin-top:1rem}
 .how-tile .scorebars div{display:grid;grid-template-columns:10.5rem 1fr;gap:.8rem;align-items:center;font-size:.9rem}
 .how-tile .scorebars i{display:block;height:8px;border-radius:999px;background:#3A4B55}
 .how-tile .scorebars i b{display:block;height:100%;border-radius:inherit;background:#6E8790}
-.how-tile .scorebars .win i b{background:#5FBF9F}
+.how-tile .scorebars .win i b{background:#7FA8D9}
 .steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:0}
 .steps li{display:grid;grid-template-columns:2.6rem 1fr;gap:1.1rem;position:relative;padding-bottom:1.8rem}
 .steps li:not(:last-child)::before{content:"";position:absolute;left:1.3rem;top:2.6rem;bottom:0;width:1px;background:var(--rail)}
