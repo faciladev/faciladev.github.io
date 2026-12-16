@@ -3,111 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fasil Hailu · Salesforce data and integration</title>
-<meta name="description" content="Which Salesforce data service fits your project? Answer 10 quick questions and get a clear next step across integrations, migrations, Data 360, Agentforce readiness and data quality, from Fasil Hailu.">
+<title>Fasil Hailu · Salesforce data, and software for people who make things</title>
+<meta name="description" content="Fasil Hailu: Salesforce data and integration consulting for business and nonprofit teams, and Day Three, an app that tells you every morning what you're really working on.">
+<link rel="canonical" href="https://fasilhailu.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fasilhailu.com/">
-<meta property="og:title" content="Which Salesforce data service fits your project?">
-<meta property="og:description" content="Ten questions, five services, one clear next step for your systems and data.">
+<meta property="og:title" content="Fasil Hailu">
+<meta property="og:description" content="Salesforce data and integration consulting, and Day Three, an app that tells you every morning what you're really working on.">
 <meta property="og:image" content="https://fasilhailu.com/profile-web.jpg">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#2D5E94" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1724" media="(prefers-color-scheme: dark)">
-<script>try{var s=localStorage.getItem("theme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s)}catch(e){}</script>
+<script>
+// Old links to the quiz (fasilhailu.com/#quiz) go to its new home.
+if (location.hash === "#quiz") location.replace("/consulting/#quiz");
+try{var s=localStorage.getItem("theme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s)}catch(e){}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:ital,wght@0,600;1,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Styled after the ScoreApp draft of the same quiz: pale grey-green ground, navy ink, a deep
-   green accent, condensed headlines with an italic phrase, and full-width bands. The landing
-   page and the quiz are two views of one page; Start swaps between them. */
+/* The home page: who I am, and two doors, consulting (/consulting/, the quiz) and
+   Day Three (getdaythree.com). Same palette and type as the consulting page. The Day
+   Three card keeps Day Three's own colours, so it reads as its own product. */
 :root{
   color-scheme: light;
-  --bg:#F4F6F9;
-  --surface:#FFFFFF;
-  --band:#E2E8F0;
-  --navy:#13233A;
-  --ink:#14202E;
-  --muted:#55627A;
-  --line:#D3DBE6;
-  --green:#2D5E94;
-  --green-hover:#244D7B;
-  --green-soft:#E1E9F3;
-  --chip:#E4EAF2;
-  --green-text:#2D5E94;
-  --badge-line:#A3B5CC;
-  --rail:#B8C5D6;
-  --fill:#9AA8BC;
+  --bg:#F4F6F9;--surface:#FFFFFF;--navy:#13233A;--ink:#14202E;--muted:#55627A;--line:#D3DBE6;
+  --blue-text:#2D5E94;
   --shadow:0 1px 3px rgb(20 33 43 / .08), 0 10px 30px -18px rgb(20 33 43 / .3);
-  --head:"IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
-  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --dt-paper:#F1EFE8;--dt-line:#DAD7CD;--dt-teal:#04342C;--dt-ink:#1F1E1B;--dt-soft:#57554F;--dt-drift:#B4B2A9;
+  --head:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
-/* Dark mode: follows the device setting unless the visitor picked a theme with the header button. */
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --bg:#0F1724;
-    --surface:#16202F;
-    --band:#141D2B;
-    --navy:#0A101A;
-    --ink:#E4EBEE;
-    --muted:#9BAAB1;
-    --line:#29364A;
-    --green:#2D5E94;
-    --green-hover:#376DA8;
-    --green-soft:#1A2B44;
-    --chip:#223047;
-    --green-text:#8DB7EA;
-    --badge-line:#46597A;
-    --rail:#3A4C55;
-    --fill:#5E717A;
-    --shadow:0 1px 3px rgb(0 0 0 / .3);
+    --bg:#0F1724;--surface:#16202F;--navy:#0A101A;--ink:#E4EBEE;--muted:#9BAAB1;--line:#29364A;--blue-text:#8DB7EA;--shadow:0 1px 3px rgb(0 0 0 / .3);
+    --dt-paper:#18201D;--dt-line:#29312E;--dt-teal:#7FCBB5;--dt-ink:#ECEAE3;--dt-soft:#A8A69E;--dt-drift:#6F6D66;
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --bg:#0F1724;
-  --surface:#16202F;
-  --band:#141D2B;
-  --navy:#0A101A;
-  --ink:#E4EBEE;
-  --muted:#9BAAB1;
-  --line:#29364A;
-  --green:#2D5E94;
-  --green-hover:#376DA8;
-  --green-soft:#1A2B44;
-  --chip:#223047;
-  --green-text:#8DB7EA;
-  --badge-line:#46597A;
-  --rail:#3A4C55;
-  --fill:#5E717A;
-  --shadow:0 1px 3px rgb(0 0 0 / .3);
+  --bg:#0F1724;--surface:#16202F;--navy:#0A101A;--ink:#E4EBEE;--muted:#9BAAB1;--line:#29364A;--blue-text:#8DB7EA;--shadow:0 1px 3px rgb(0 0 0 / .3);
+  --dt-paper:#18201D;--dt-line:#29312E;--dt-teal:#7FCBB5;--dt-ink:#ECEAE3;--dt-soft:#A8A69E;--dt-drift:#6F6D66;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--green-text);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--green-text);outline-offset:3px;border-radius:4px}
+a{color:var(--blue-text);text-underline-offset:3px}
 h1,h2,h3{margin:0;font-family:var(--head);font-weight:600;line-height:1.08;letter-spacing:-.01em}
 h1 em,h2 em{font-style:italic}
-p{margin:0 0 1rem}
-[hidden]{display:none !important}
 .wrap{max-width:72rem;margin:0 auto;padding:0 max(24px, env(safe-area-inset-left,0px))}
-.muted{color:var(--muted)}
 .label{font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 .9rem}
+:focus-visible{outline:2px solid var(--blue-text);outline-offset:3px}
 
-/* Header */
 .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:2rem}
 .brand{display:inline-flex;align-items:center;gap:.65rem;font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none}
 .brand img{display:block;border-radius:8px}
-.top .tag{font-size:.9rem;color:var(--muted)}
-.top-right{display:flex;align-items:center;gap:1rem}
+.top-right{display:flex;align-items:center;gap:1.4rem}
+.nav{display:flex;gap:1.4rem;font-size:.95rem}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--ink)}
 .theme{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;padding:0}
-.theme:hover{border-color:var(--green-text)}
+.theme:hover{border-color:var(--blue-text)}
 .theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .theme .sun{display:none}
 :root[data-theme="dark"] .theme .sun{display:block}
@@ -117,196 +79,59 @@ p{margin:0 0 1rem}
   :root:not([data-theme="light"]) .theme .moon{display:none}
 }
 
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;font:600 1rem var(--body);color:#fff;background:var(--green);border:0;border-radius:999px;padding:.8rem 1.9rem;min-height:48px;cursor:pointer;text-decoration:none}
-.btn:hover{background:var(--green-hover)}
-.link-btn{font:500 .92rem var(--body);color:var(--muted);background:none;border:0;padding:.5rem 0;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
-.link-btn:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:3rem;align-items:center;padding-block:2.5rem 4rem}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+.hero .sub{font-size:1.2rem;color:var(--muted);max-width:34rem;margin:1.4rem 0 0}
+.hero figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5;max-width:340px;justify-self:end}
+.hero figure img{width:100%;height:100%;object-fit:cover;display:block}
 
-/* Hero */
-.hero{text-align:center;padding:3rem 0 4.5rem}
-.badge{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--badge-line);padding:.3rem .75rem;margin-bottom:1.6rem}
-.hero h1{font-size:clamp(2.6rem,6vw,4.1rem);max-width:20ch;margin:0 auto}
-.hero .sub{font-size:1.2rem;color:var(--muted);max-width:36rem;margin:1.25rem auto 2rem}
-.hero .small{font-size:.9rem;color:var(--muted);margin:1rem 0 .25rem}
-.hero .how{font-size:.9rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;padding-bottom:4.5rem}
+.card{border-radius:22px;padding:2rem;display:flex;flex-direction:column;gap:1rem;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion: reduce){.card{transition:none}.card:hover{transform:none}}
+.card h2{font-size:clamp(1.8rem,3vw,2.3rem)}
+.card p{margin:0}
+.card .go{margin-top:auto;font-weight:600}
+.consult{background:var(--surface);border:1px solid var(--line)}
+.consult .desc{color:var(--muted)}
+.consult .go{color:var(--blue-text)}
+.facts{display:flex;gap:1.6rem;flex-wrap:wrap;padding:.4rem 0}
+.facts b{display:block;font-family:var(--head);font-size:1.7rem;line-height:1.1;color:var(--ink)}
+.facts span{font-size:.85rem;color:var(--muted)}
+.build{background:var(--dt-paper);border:1px solid var(--dt-line);color:var(--dt-ink)}
+.build .label{color:var(--dt-teal)}
+.build .mark{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--head);font-weight:600;font-size:1.3rem;color:var(--dt-teal)}
+.build .mark svg{width:42px;height:21px;overflow:visible}
+.build h2{color:var(--dt-ink)}
+.build .desc{color:var(--dt-soft)}
+.build .go{color:var(--dt-teal)}
+.pill{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:.15rem .6rem;color:var(--dt-soft)}
 
-/* Bento grid: proof tiles stand in for the ScoreApp stock photos */
-.bento{display:grid;grid-template-columns:4fr 4fr 5fr;grid-template-rows:auto auto;gap:1rem;margin-bottom:5.5rem}
-.tile{border-radius:2px;padding:2rem}
-.tile-photo{grid-row:1 / span 2;position:relative;margin:0;padding:0;overflow:hidden;background:var(--navy);min-height:30rem}
-/* Zoomed in on face and shoulders, so the table and what is on it stay out of frame. */
-.tile-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:43% 0;transform:scale(1.4);transform-origin:43% 10%;display:block}
-.tile-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:5rem 1.5rem 1.4rem;color:#fff;background:linear-gradient(to top, rgb(22 33 42 / .95) 0%, rgb(22 33 42 / .8) 45%, rgb(22 33 42 / 0) 100%)}
-.tile-photo figcaption b{display:block;font-family:var(--head);font-weight:600;font-size:1.5rem;line-height:1.2}
-.tile-photo figcaption span{font-size:.9rem;color:#DCE4E7}
-.tile-example{grid-column:2 / span 2;background:var(--surface);box-shadow:var(--shadow);border-radius:4px}
-.example-head{background:var(--navy);color:#fff;padding:1.25rem 1.25rem 1.1rem;margin:.25rem 0 1.25rem}
-.example-head small{display:block;font-size:.9rem;color:#C7D2D6}
-.example-head b{font-family:var(--head);font-weight:600;font-size:2.1rem;line-height:1.15}
-.tile-stat{background:var(--band);display:flex;flex-direction:column;justify-content:flex-end}
-.tile-stat b{font-family:var(--head);font-weight:600;font-size:2.6rem;line-height:1}
-.tile-stat span{color:var(--muted);margin-top:.5rem;font-size:.95rem}
-.tile-get{background:var(--green);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem}
-.tile-get .label{color:#fff}
-.tile-get h3{font-size:2rem}
-.tile-get p{margin:0;color:#E3EBF5}
+.about{background:var(--surface);border-block:1px solid var(--line);padding-block:4rem}
+.about .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:3rem}
+.about h2{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.about p{margin:0 0 1rem;color:var(--muted);font-size:1.05rem}
+.about p.lead{color:var(--ink)}
+.about .certs{font-size:.95rem}
 
-/* Bands and sections */
-.band{background:var(--band)}
-.band-in{padding-block:6rem}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-.split h2{font-size:clamp(2.2rem,4.4vw,3.2rem)}
-.split p{font-size:1.12rem;color:var(--muted);margin:0}
-section.block{padding:6rem 0}
-.block > .wrap > h2{font-size:clamp(2.2rem,4.4vw,3.2rem);max-width:16ch}
-.block .intro{font-size:1.12rem;color:var(--muted);max-width:40rem;margin:1.25rem 0 0}
+footer{background:var(--navy);color:#C9D3DE;padding-block:3rem;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer a{color:#FFFFFF}
+footer .links{display:flex;gap:1.2rem}
 
-/* Numbered services */
-.matches{list-style:none;margin:3.5rem 0 0;padding:0;border-top:1px solid var(--line)}
-.matches li{display:grid;grid-template-columns:6rem 1fr 1.6fr;gap:1rem;align-items:baseline;padding:1.6rem 0;border-bottom:1px solid var(--line)}
-.matches .n{font-family:var(--head);font-weight:600;font-size:1.9rem;color:var(--green-text)}
-.matches h3{font-family:var(--body);font-size:1.3rem;font-weight:600}
-.matches p{margin:0;color:var(--muted)}
-
-/* How it works */
-.how-grid{display:grid;grid-template-columns:2fr 3fr;gap:4rem;align-items:center}
-.how-tile{background:var(--navy);border-radius:2px;padding:2rem;color:#E8EEF0;min-height:26rem;display:flex;flex-direction:column;justify-content:flex-end}
-.how-tile .label{color:#A3B5CC}
-.how-tile .scorebars{display:grid;gap:.9rem;margin-top:1rem}
-.how-tile .scorebars div{display:grid;grid-template-columns:10.5rem 1fr;gap:.8rem;align-items:center;font-size:.9rem}
-.how-tile .scorebars i{display:block;height:8px;border-radius:999px;background:#3A4B55}
-.how-tile .scorebars i b{display:block;height:100%;border-radius:inherit;background:#6E8790}
-.how-tile .scorebars .win i b{background:#7FA8D9}
-.steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:0}
-.steps li{display:grid;grid-template-columns:2.6rem 1fr;gap:1.1rem;position:relative;padding-bottom:1.8rem}
-.steps li:not(:last-child)::before{content:"";position:absolute;left:1.3rem;top:2.6rem;bottom:0;width:1px;background:var(--rail)}
-.steps .dot{width:2.6rem;height:2.6rem;border-radius:50%;border:2px solid var(--green-text);display:grid;place-items:center;font-weight:600;color:var(--green-text);background:var(--band)}
-.steps h3{font-family:var(--body);font-size:1.1rem;font-weight:600;padding-top:.45rem}
-.steps p{margin:.35rem 0 0;color:var(--muted)}
-
-/* About and work */
-.about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;margin-top:2.5rem}
-.about-grid .lead{font-size:1.12rem;color:var(--muted)}
-.about-grid .lead strong{color:var(--ink);font-weight:500}
-.stats{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1.25rem}
-.stats li{border-top:1px solid var(--line);padding-top:.9rem}
-.stats b{display:block;font-family:var(--head);font-weight:600;font-size:2rem;line-height:1.1;color:var(--green-text)}
-.stats span{color:var(--muted);font-size:.95rem}
-.certs{margin:1.75rem 0 0;font-size:.92rem;color:var(--muted)}
-.cases{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.cases li{padding:1.4rem 0;border-bottom:1px solid var(--line)}
-.cases .when{font-size:.75rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-text)}
-.cases h3{font-family:var(--body);font-size:1.12rem;font-weight:600;margin:.3rem 0 0}
-.cases .result{margin:.3rem 0 0;color:var(--muted)}
-.cases details{margin-top:.5rem;color:var(--muted);font-size:.95rem}
-.cases summary{cursor:pointer;color:var(--green-text);font-weight:500;font-size:.9rem;width:max-content}
-.cases details p{margin:.5rem 0 0}
-.offer-line{margin-top:2rem;color:var(--muted)}
-
-/* FAQ */
-.faq-grid{display:grid;grid-template-columns:1fr 2fr;gap:3rem}
-.faq-grid h2{font-size:clamp(2.2rem,4.4vw,3.2rem)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.15rem 0;font-weight:600;font-size:1.08rem}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";width:.5rem;height:.5rem;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-3px);flex:none;margin-right:.3rem}
-.faq details[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
-.faq details p{color:var(--muted);margin:0 0 1.2rem;max-width:44rem}
-
-/* Closing band */
-.dark{background:var(--navy);color:#fff;text-align:center}
-.dark .label{color:#B7C4C9}
-.dark h2{font-size:clamp(2.6rem,6vw,4rem)}
-.dark .sub{color:#AEBBC0;font-size:1.15rem;max-width:34rem;margin:1.25rem auto 2rem}
-.dark .small{color:#AEBBC0;font-size:.9rem;margin-top:1rem}
-.dark .small a{color:#fff}
-.foot{border-top:1px solid #2C3A44;margin-top:5rem;padding:2rem 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.9rem;color:#AEBBC0;text-align:left}
-.foot a{color:#E8EEF0;text-decoration:none;font-weight:500}
-.foot a:hover{text-decoration:underline}
-.foot nav{display:flex;gap:1.25rem;flex-wrap:wrap}
-
-/* Quiz view */
-.app{min-height:calc(100vh - 7rem);padding:1rem 0 5rem}
-.panel{max-width:46rem;margin:0 auto;background:var(--surface);border-radius:4px;padding:clamp(1.5rem,4vw,3rem);box-shadow:var(--shadow)}
-.progress{display:flex;align-items:center;gap:1rem;margin-bottom:2rem}
-.progress-text{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.bar{flex:1;height:6px;background:var(--chip);border-radius:999px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:inherit;transition:width .3s ease}
-@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
-fieldset{border:0;margin:0;padding:0;min-width:0}
-legend{padding:0;font-family:var(--head);font-weight:600;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.12;margin-bottom:1.6rem}
-legend:focus,#r-title:focus{outline:none}
-.options{display:grid;gap:.65rem}
-.option{position:relative;display:flex;align-items:center;gap:.9rem;border:1.5px solid var(--line);border-radius:6px;padding:.95rem 1.1rem;cursor:pointer;background:var(--bg);transition:border-color .15s ease, background .15s ease}
-.option:hover{border-color:var(--green-text)}
-.option input{position:absolute;opacity:0;pointer-events:none}
-.option .key{flex:none;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:4px;border:1.5px solid var(--line);font-size:.8rem;font-weight:600;color:var(--muted);background:var(--surface)}
-.option:has(input:checked){border-color:var(--green-text);background:var(--green-soft)}
-.option:has(input:checked) .key{background:var(--green);border-color:var(--green);color:#fff}
-.option:has(input:focus-visible){outline:3px solid var(--green-text);outline-offset:2px}
-@media (prefers-reduced-motion: reduce){.option{transition:none}}
-.q-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.5rem;min-height:44px}
-
-/* Result */
-.r-head{background:var(--navy);color:#fff;padding:1.5rem;margin-bottom:1.25rem}
-.r-head small{display:block;font-size:.95rem;color:#C7D2D6}
-.r-head h2{font-size:clamp(2.2rem,5vw,3rem);margin-top:.2rem}
-#r-summary{font-size:1.08rem;color:var(--muted)}
-.scores{list-style:none;margin:1.75rem 0;padding:0;display:grid;gap:.85rem}
-.scores li{display:grid;grid-template-columns:11.5rem minmax(0,1fr) 3rem;align-items:center;gap:1rem;font-size:.95rem}
-.scores .track{display:block;height:10px;background:var(--chip);border-radius:999px;overflow:hidden}
-.scores .fill{display:block;height:100%;background:var(--fill);border-radius:inherit}
-.scores li.best .fill{background:var(--green)}
-.scores li.best .name{font-weight:600}
-.scores .pct{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
-.note{border-left:3px solid var(--green-text);padding:.25rem 0 .25rem 1rem;margin:1.5rem 0;color:var(--muted)}
-.note strong{color:var(--ink)}
-.r-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.r-box{border:1px solid var(--line);border-radius:4px;padding:1.25rem;background:var(--bg)}
-.r-box .label{font-size:.72rem}
-.r-box ol{margin:0;padding-left:1.2rem;display:grid;gap:.5rem;color:var(--muted)}
-.r-box p{margin:0;color:var(--muted)}
-.r-box p + p{margin-top:.6rem}
-.cta{background:var(--green);color:#fff;border-radius:4px;padding:1.75rem;margin-top:1.25rem}
-.cta h3{font-size:1.8rem;margin-bottom:.5rem}
-.cta p{color:#E3EFEB;margin:0}
-.cta-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.25rem}
-.cta .btn{background:#fff;color:var(--green)}
-.cta .btn:hover{background:var(--green-soft)}
-.copy{font:500 .88rem var(--body);color:#fff;background:transparent;border:1px solid rgb(255 255 255 / .5);border-radius:999px;padding:.55rem 1.1rem;cursor:pointer;min-height:44px}
-.copy:hover{border-color:#fff}
-.cta.has-book #r-mail{background:transparent;color:#fff;border:1px solid rgb(255 255 255 / .7)}
-.cta.has-book #r-mail:hover{background:rgb(255 255 255 / .1)}
-
-@media (max-width: 900px){
-  .bento{grid-template-columns:1fr 1fr}
-  .tile-photo{grid-row:span 2;grid-column:1;min-height:24rem}
-  .tile-example{grid-column:2}
-  .tile-get{grid-column:1 / -1}
-  .split,.how-grid,.about-grid,.faq-grid{grid-template-columns:1fr;gap:2rem}
-  .how-tile{min-height:0}
-  .matches li{grid-template-columns:4rem 1fr}
-  .matches p{grid-column:2}
-}
-@media (max-width: 600px){
-  .top .tag{display:none}
-  .bento{grid-template-columns:1fr}
-  .tile-photo{grid-row:auto;grid-column:auto;min-height:0;aspect-ratio:4 / 5}
-  .tile-example,.tile-get{grid-column:auto}
-  .r-grid{grid-template-columns:1fr}
-  .scores li{grid-template-columns:6.5rem minmax(0,1fr) 2.6rem;gap:.6rem}
-  .band-in{padding-block:4rem}
-  section.block{padding:4rem 0}
+@media (max-width: 820px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:2rem;padding-top:1rem}
+  .hero figure{justify-self:start;max-width:220px;order:-1;border-radius:18px}
+  .two,.about .grid{grid-template-columns:minmax(0,1fr)}
+  .nav{display:none}
 }
 </style>
 </head>
 <body>
-
 <header class="wrap top">
-  <a class="brand" href="#" id="home"><img src="favicon.svg" width="34" height="34" alt="">Fasil Hailu</a>
+  <a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt="">Fasil Hailu</a>
   <div class="top-right">
-    <span class="tag">Salesforce data &amp; integration</span>
+    <nav class="nav" aria-label="Main"><a href="/consulting/">Consulting</a><a href="https://www.getdaythree.com">Day Three</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
     <button class="theme" type="button" id="theme" aria-label="Switch to dark mode">
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -314,416 +139,61 @@ legend:focus,#r-title:focus{outline:none}
   </div>
 </header>
 
-<main id="landing">
-  <div class="wrap">
-    <section class="hero">
-      <span class="badge">Service-match quiz</span>
-      <h1>Which Salesforce data service <em>fits your project</em>?</h1>
-      <p class="sub">Stop guessing where to start. Answer ten quick questions and get a clear next step for your systems and data.</p>
-      <button class="btn start" type="button">Start the quiz</button>
-      <p class="small">Free. 10 questions. About 2 minutes.</p>
-      <a class="how" href="#how">See how it works</a>
-    </section>
-
-    <div class="bento">
-      <figure class="tile tile-photo">
-        <img src="profile-web.jpg" width="800" height="1000" alt="Portrait of Fasil Hailu">
-        <figcaption><b>Fasil Hailu</b><span>Salesforce data &amp; integration consultant · Addis Ababa, GMT+3</span></figcaption>
-      </figure>
-      <div class="tile tile-example">
-        <p class="label muted">Example result</p>
-        <div class="example-head"><small>Your best fit</small><b>Integrations</b></div>
-        <p class="muted" style="margin:0">Your tools are siloed and data arrives late or twice. Connecting them reliably is the sensible first step.</p>
-      </div>
-      <div class="tile tile-stat">
-        <b>0.31%</b>
-        <span>duplicate rate, down from 0.56% after fixing where duplicates came from</span>
-      </div>
-      <div class="tile tile-get">
-        <p class="label">What you get</p>
-        <h3>A clear best fit</h3>
-        <p>Plus why it suits your project and a confident start to the conversation.</p>
-      </div>
+<main>
+  <section class="wrap hero">
+    <div>
+      <p class="label">Addis Ababa · GMT+3</p>
+      <h1>I move and connect <em>Salesforce data</em>, and I build software for people who make things.</h1>
+      <p class="sub">Consulting for business and nonprofit teams, and Day Three, an app that tells you every morning what you're really working on.</p>
     </div>
-  </div>
-
-  <div class="band">
-    <div class="wrap band-in split">
-      <h2>Built for teams who know something <em>needs to improve</em>.</h2>
-      <p>You might have tools that do not talk to each other, records that are duplicated or hard to trust, a migration to plan, AI you want to try, or data scattered in ways that make reporting harder than it should be. This quiz is for business and nonprofit teams working out which of those to tackle first, without needing to be the technical expert in the room.</p>
-    </div>
-  </div>
-
-  <section class="block">
-    <div class="wrap">
-      <p class="label">The five matches</p>
-      <h2>One of five services will fit your project best.</h2>
-      <p class="intro">Your answers point to the one that suits where your systems and data are right now.</p>
-      <ol class="matches">
-        <li><span class="n">01</span><h3>Integrations</h3><p>When your tools are siloed and you need reliable connections so data flows between them without breaking.</p></li>
-        <li><span class="n">02</span><h3>Migrations</h3><p>When you are moving off a legacy system or onto Nonprofit Cloud and need your data mapped, cleaned and validated safely into Salesforce.</p></li>
-        <li><span class="n">03</span><h3>Data 360</h3><p>When data is scattered across systems and you need a unified view for clearer reporting and better decisions.</p></li>
-        <li><span class="n">04</span><h3>Agentforce readiness</h3><p>When you're planning AI agents and need the data underneath them clean, connected and safe for an agent to read, so it gives the right answers.</p></li>
-        <li><span class="n">05</span><h3>Data Quality</h3><p>When records are duplicated or unreliable and you need them assessed and corrected so you can trust them again.</p></li>
-      </ol>
-    </div>
+    <figure><img src="/profile-web.jpg" width="800" height="1000" alt="Portrait of Fasil Hailu"></figure>
   </section>
 
-  <div class="band" id="how">
-    <div class="wrap band-in how-grid">
-      <div class="how-tile" aria-hidden="true">
-        <p class="label">Your scores</p>
-        <div class="scorebars">
-          <div class="win"><span>Integrations</span><i><b style="width:83%"></b></i></div>
-          <div><span>Data Quality</span><i><b style="width:46%"></b></i></div>
-          <div><span>Migrations</span><i><b style="width:29%"></b></i></div>
-          <div><span>Data 360</span><i><b style="width:21%"></b></i></div>
-          <div><span>Agentforce readiness</span><i><b style="width:8%"></b></i></div>
-        </div>
+  <section class="wrap two" aria-label="What I do">
+    <a class="card consult" href="/consulting/">
+      <p class="label">Consulting</p>
+      <h2>Salesforce data &amp; integration</h2>
+      <p class="desc">Migrations, integrations and data quality for business and nonprofit teams. Not sure where to start? Ten questions point you to the service that fits.</p>
+      <div class="facts">
+        <div><b>9,100</b><span>member profiles moved off a legacy database</span></div>
+        <div><b>0.31%</b><span>duplicate rate, down from 0.56%</span></div>
       </div>
+      <span class="go">Consulting and the service-match quiz →</span>
+    </a>
+    <a class="card build" href="https://www.getdaythree.com">
+      <p class="label">Building</p>
+      <span class="mark"><svg viewBox="0 0 44 22" aria-hidden="true"><path d="M2 18 C10 18 12 5 20 6 S28 13 32 12" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M32 12 C36 11 39 7 42 6" fill="none" stroke="var(--dt-drift)" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.5 2.5"/><circle cx="32" cy="12" r="3.6" fill="currentColor"/></svg>Day Three</span>
+      <h2>The day you decide instead of drift.</h2>
+      <p class="desc">Say what you did in a few seconds. Every morning it names the one thing you're working on, where you left off, and what you've been avoiding.</p>
+      <p><span class="pill">In development · Android and iOS</span></p>
+      <span class="go">getdaythree.com →</span>
+    </a>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="wrap grid">
+      <div><p class="label">About</p><h2 id="about-h">Data work checked <em>record by record</em>, and apps built the same way.</h2></div>
       <div>
-        <p class="label">How it works</p>
-        <h2 style="font-size:clamp(2.2rem,4.4vw,3.2rem)">From unsure to a clear next step.</h2>
-        <ol class="steps">
-          <li><span class="dot">1</span><div><h3>Answer 10 questions</h3><p>Tell me about your setup, goals, risks and the help you want. No sign-up needed.</p></div></li>
-          <li><span class="dot">2</span><div><h3>Get your best fit</h3><p>You're matched with Integrations, Migrations, Data 360, Agentforce readiness or Data Quality, with a score for each and why it suits your project.</p></div></li>
-          <li><span class="dot">3</span><div><h3>Start the conversation</h3><p>Send me your result and walk into the discussion with clearer scope, less risk and a sensible first step.</p></div></li>
-        </ol>
-      </div>
-    </div>
-  </div>
-
-  <section class="block" id="about">
-    <div class="wrap">
-      <p class="label">Who you'll talk to</p>
-      <h2>Salesforce data work, <em>checked record by record</em>.</h2>
-      <div class="about-grid">
-        <div>
-          <p class="lead">I'm a Salesforce data and integration consultant working remotely from Addis Ababa. Since 2023 I've been the Salesforce and integration specialist for a US nonprofit, where I <strong>moved the org to Nonprofit Cloud</strong>, <strong>brought its member profiles off a legacy database</strong>, and built the integrations that feed it.</p>
-          <ul class="stats">
-        <li><b>0</b><span>failed records across 155,000 loaded in production</span></li>
-        <li><b>25,400</b><span>people moved from NPSP to Nonprofit Cloud</span></li>
-        <li><b>9,100</b><span>member profiles moved off a legacy database</span></li>
-      </ul>
-          <p class="certs"><a href="https://www.salesforce.com/trailblazer/facila" target="_blank" rel="noopener" title="Verify on my Trailblazer profile">Salesforce MuleSoft Developer</a> · certified 2022 &nbsp;·&nbsp; Salesforce Data Architect · in progress</p>
-          <p class="offer-line">Room for two clients, about 10 hours a week. Remote, any time zone. Direct contract, invoiced in USD, with a short written update every week.</p>
-        </div>
-        <ol class="cases" aria-label="Recent work" id="work">
-          <li>
-            <span class="when">Nov 2026</span>
-            <h3>9,100 member profiles off a legacy database</h3>
-            <p class="result">155,000 records loaded in five production waves, none failed.</p>
-            <details>
-              <summary>Read more</summary>
-              <p>Member profiles, with their education, work history, references and files, came out of a ColdFusion and SQL Server app into Salesforce through Data 360. The pilot's first simulated load inserted 0 of 493 cleanly; working through why got it to 493 of 493. Each production wave was checked against the source before the next one started.</p>
-              </details>
-          </li>
-          <li>
-            <span class="when">May 2026</span>
-            <h3>NPSP to Nonprofit Cloud</h3>
-            <p class="result">Moved the org onto Nonprofit Cloud: 25,400 people, 1,272 applications and 3,267 files.</p>
-            <details>
-              <summary>Read more</summary>
-              <p>I mapped the data to Nonprofit Cloud's Person Account model, ran the loads, and checked the results record by record. The move also covered about 1,600 activity records and the apps, flows, Apex and triggers the team works in.</p>
-              <p>After go-live some application files were missing. The original upload had treated two files with the same name as one, even when they belonged to different people, so I rebuilt it to match files to each application and put the missing ones back. Households couldn't come across as they were: one catch-all household held 9,228 people with about 5,600 surnames. They have to be designed again, not copied.</p>
-              </details>
-          </li>
-          <li>
-            <span class="when">2026</span>
-            <h3>Fixing duplicates at the source</h3>
-            <p class="result">Duplicate rate down from 0.56% to 0.31%, with about one new duplicate a month.</p>
-            <details>
-              <summary>Read more</summary>
-              <p>The duplicates came in pairs created less than a second apart: an integration inserting twice, under a person's admin login. Before merging anything, I moved the integration onto its own integration user and switched the duplicate rule on in report-only mode, so it flags matches without blocking anyone.</p>
-              </details>
-          </li>
-          <li>
-            <span class="when">2023 — now</span>
-            <h3>Integrations with AWS, Firebase and MuleSoft</h3>
-            <p class="result">A two-way sync replaced staff copying profile updates into Salesforce by hand.</p>
-            <details>
-              <summary>Read more</summary>
-              <p>A profile edited in the Firebase member app becomes a Salesforce record, with sections like education and work history as child records, and changes in Salesforce flow back. Edits are merged field by field, so neither side overwrites the other.</p>
-              </details>
-          </li>
-          <li>
-            <span class="when">Every year</span>
-            <h3>Annual application cycles</h3>
-            <p class="result">About a day less cleanup per cycle, for about 400 applicants a year.</p>
-            <details>
-              <summary>Read more</summary>
-              <p>Apex turns each FormAssembly submission into the records staff review. I added a check that stops the same person applying twice in one cycle, which used to mean merging records by hand.</p>
-              </details>
-          </li>
-        </ol>
+        <p class="lead">I'm a Salesforce data and integration consultant working remotely from Addis Ababa. Since 2023 I've been the Salesforce and integration specialist for a US nonprofit, where I moved the org to Nonprofit Cloud and brought its member profiles off a legacy database.</p>
+        <p>I also build my own products. Day Three started as a tool for my own focus: I kept starting new things and losing the thread.</p>
+        <p class="certs"><a href="https://www.salesforce.com/trailblazer/facila" target="_blank" rel="noopener">Salesforce MuleSoft Developer</a> · certified 2022 · Salesforce Data Architect · in progress</p>
       </div>
     </div>
   </section>
-
-  <div class="band">
-    <section class="wrap band-in faq-grid" aria-labelledby="faq-h">
-      <h2 id="faq-h">Good to know</h2>
-      <div class="faq">
-        <details><summary>Is the quiz free?</summary><p>Yes. There's no sign-up and no cost, and you see your result straight away.</p></details>
-        <details><summary>How long does it take?</summary><p>About two minutes. It's ten questions, each with one answer to pick.</p></details>
-        <details><summary>What do I get at the end?</summary><p>Your best-fit service, a score for all five, the first three things I'd do, and where I've done that work before. You can email the result to me with one click.</p></details>
-        <details><summary>Do I need to be technical?</summary><p>No. The questions are about your goals, your setup and what worries you, not about code or configuration.</p></details>
-        <details><summary>What happens to my details?</summary><p>Your answers stay in your browser unless you choose to email me your result. There's no form to fill in. I use GoatCounter to count visits, how far people get through the quiz, which result they get and which contact button they use. It uses no cookies and can't tell who you are.</p></details>
-      </div>
-    </section>
-  </div>
-
-  <footer class="dark" id="contact">
-    <div class="wrap" style="padding-top:6rem">
-      <p class="label">Service-match quiz</p>
-      <h2>Stop guessing.<br>Find your best fit.</h2>
-      <p class="sub">Ten questions, five services, one clear next step for your systems and data.</p>
-      <button class="btn start" type="button">Start the quiz</button>
-      <p class="small">Free. 10 questions. About 2 minutes.<span class="book-line" hidden> Or skip it and <a class="book-link" href="#" target="_blank" rel="noopener">book a call</a>.</span></p>
-      <div class="foot">
-        <span>Fasil Hailu · Addis Ababa · GMT+3 · <a href="mailto:fasil@fasilhailu.com">fasil@fasilhailu.com</a></span>
-        <nav aria-label="Elsewhere">
-          <a href="https://www.linkedin.com/in/fasilhailu" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/faciladev" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.salesforce.com/trailblazer/facila" target="_blank" rel="noopener">Trailblazer</a>
-        </nav>
-      </div>
-    </div>
-  </footer>
 </main>
 
-<main id="app" class="app" hidden>
+<footer id="contact">
   <div class="wrap">
-
-    <form id="quiz" class="panel" novalidate>
-      <div class="progress">
-        <span class="progress-text" id="progress-text">Question 1 of 10</span>
-        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-      </div>
-      <fieldset>
-        <legend id="q-title" tabindex="-1"></legend>
-        <div class="options" id="q-options"></div>
-      </fieldset>
-      <div class="q-nav">
-        <button class="link-btn" type="button" id="back"><span aria-hidden="true">←</span> Back</button>
-        <span class="muted" id="q-hint" style="font-size:.85rem">Pick one to continue</span>
-        <button class="btn" type="button" id="next" hidden>Next <span aria-hidden="true">→</span></button>
-      </div>
-    </form>
-
-    <div id="result" class="panel" hidden>
-      <div class="r-head">
-        <small>Your best fit</small>
-        <h2 id="r-title" tabindex="-1"></h2>
-      </div>
-      <p id="r-summary"></p>
-      <ul class="scores" id="r-scores" aria-label="Your score in each area"></ul>
-      <div class="note" id="r-note" hidden></div>
-      <div class="r-grid">
-        <div class="r-box">
-          <p class="label">What I'd do first</p>
-          <ol id="r-steps"></ol>
-        </div>
-        <div class="r-box">
-          <p class="label">Where I've done this</p>
-          <div id="r-proof"></div>
-        </div>
-      </div>
-      <div class="cta">
-        <h3 id="r-cta-title">Talk it through</h3>
-        <p id="r-cta-text"></p>
-        <div class="cta-row">
-          <a class="btn" id="r-book" href="#" target="_blank" rel="noopener" hidden>Book a call</a>
-          <a class="btn" id="r-mail" href="mailto:fasil@fasilhailu.com">Email me your result</a>
-          <button class="copy" type="button" id="r-copy">Copy my answers</button>
-        </div>
-      </div>
-      <div class="q-nav">
-        <button class="link-btn" type="button" id="restart"><span aria-hidden="true">↺</span> Retake the quiz</button>
-        <button class="link-btn" type="button" id="to-home">Back to home <span aria-hidden="true">→</span></button>
-      </div>
-    </div>
-
+    <span>Fasil Hailu · Addis Ababa · GMT+3 · <a href="mailto:fasil@fasilhailu.com">fasil@fasilhailu.com</a></span>
+    <span class="links"><a href="https://www.linkedin.com/in/fasilhailu" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/faciladev" target="_blank" rel="noopener">GitHub</a></span>
   </div>
-</main>
+</footer>
 
 <script>
 (function () {
-  // Scored areas. Each scored answer gives 3 points to its main area and sometimes 1 to a related one.
-  var AREAS = {
-    int: {
-      name: "Integrations",
-      summary: "Your systems need to share data reliably, without staff copying it by hand and without records arriving twice or not at all.",
-      steps: [
-        "List every system that touches Salesforce and decide which one owns each field.",
-        "Give each integration its own integration user, so you can see exactly what it creates and changes.",
-        "Design for messages that arrive late, twice or not at all: retries, de-duplication and alerts from day one."
-      ],
-      proof: "<p>For a US nonprofit, I built a two-way sync between its Firebase member app and Salesforce. Edits merge field by field, and it replaced staff copying profile updates in by hand.</p><p>I'm a certified Salesforce MuleSoft Developer and maintain <a href=\"https://github.com/faciladev/salesforce-middleware\" target=\"_blank\" rel=\"noopener\">integration middleware</a> that delivers messages without duplicates or silent losses.</p>"
-    },
-    mig: {
-      name: "Migrations",
-      summary: "You're moving data, to a new Salesforce model like Nonprofit Cloud or off a legacy system, and every record needs to arrive and be provably right.",
-      steps: [
-        "Map the old data to the new model, including the awkward parts like households and files.",
-        "Simulate the load first to predict which records Salesforce will refuse, and fix them before go-live.",
-        "Load in waves, and check each wave against the source before starting the next."
-      ],
-      proof: "<p>I moved a whole org from NPSP to Nonprofit Cloud: 25,400 people, 1,272 applications and 3,267 files.</p><p>I also brought 9,100 member profiles off a legacy database: 155,000 records in five production waves, none failed. I check loads with my own <a href=\"https://github.com/faciladev/sf-migration-check\" target=\"_blank\" rel=\"noopener\">migration validation harness</a>.</p>"
-    },
-    d360: {
-      name: "Data 360",
-      summary: "Your data lives in several places, and you need one trustworthy picture of each person to report, segment and act on.",
-      steps: [
-        "List every source and the identifiers each one actually has, such as email, member ID or nothing at all.",
-        "Agree on matching rules people can read, and send ambiguous matches to a person rather than guessing.",
-        "Start with one use case, such as a single report or segment, and grow from there."
-      ],
-      proof: "<p>I brought 9,100 member profiles, with their education, work history, references and files, from a ColdFusion and SQL Server app into Salesforce through Data 360.</p><p>I built an <a href=\"https://github.com/faciladev/entity-resolution\" target=\"_blank\" rel=\"noopener\">entity resolution engine</a> that matches records with no shared ID using readable rules.</p>"
-    },
-    af: {
-      name: "Agentforce readiness",
-      summary: "You want AI agents to take work off your team. An agent is only as good as the data it reads, so the first job is getting that data clean, connected and visible to the right users.",
-      steps: [
-        "Pick one narrow, real task for a first agent, not a general assistant.",
-        "Check the data that task reads: duplicates, missing fields, and what the agent's user is allowed to see.",
-        "Pilot it with staff, measure the answers it gets wrong, and fix the data behind them."
-      ],
-      proof: "<p>AI on messy data gives wrong answers faster. My part of an Agentforce project is the data underneath it: clean, de-duplicated records and the integrations that keep them current.</p><p>That's the work I've done for a US nonprofit since 2023, through a Nonprofit Cloud migration, data cleanup and integrations.</p>"
-    },
-    dq: {
-      name: "Data Quality",
-      summary: "Salesforce is in place, but duplicates and messy records are costing your team time and trust.",
-      steps: [
-        "Find where bad records come from, usually a form or an integration, and fix that first.",
-        "Switch duplicate rules on in report-only mode, so matches are flagged without blocking staff.",
-        "Then merge and clean what's already there, so the cleanup doesn't have to be done again."
-      ],
-      proof: "<p>For a US nonprofit, duplicates came in pairs created less than a second apart: an integration inserting twice. Fixing the source cut the duplicate rate from 0.56% to 0.31%, with about one new duplicate a month.</p><p>A check I added to application intake saves about a day of cleanup per cycle.</p>"
-    }
-  };
-  var ORDER = ["int", "mig", "d360", "af", "dq"];
-
-  // s: points per area. Questions without s are not scored; their answers shape the call to action.
-  var QUESTIONS = [
-    { q: "What is your main project goal right now?", a: [
-      { t: "Connect Salesforce with our other systems so data flows on its own", s: { int: 3 } },
-      { t: "Move to a new Salesforce setup, or off an old database", s: { mig: 3, dq: 1 } },
-      { t: "Bring data from several sources into one view of each person", s: { d360: 3, int: 1 } },
-      { t: "Use AI agents to help our staff or supporters", s: { af: 3, dq: 1 } },
-      { t: "Clean up duplicates and messy records we already have", s: { dq: 3 } }
-    ]},
-    { q: "Which setup sounds closest to yours?", a: [
-      { t: "Salesforce plus other apps that don't talk to each other", s: { int: 3, d360: 1 } },
-      { t: "We're on NPSP or a legacy database we need to leave", s: { mig: 3, dq: 1 } },
-      { t: "Data spread across many systems, with no single picture of a person", s: { d360: 3, int: 1 } },
-      { t: "Salesforce works, and we want to do more with it", s: { af: 3, d360: 1 } },
-      { t: "Salesforce is in place, but people don't trust the data", s: { dq: 3 } }
-    ]},
-    { q: "What feels riskiest if this goes wrong?", a: [
-      { t: "Systems falling out of sync, or records sent twice or lost", s: { int: 3, dq: 1 } },
-      { t: "Losing or breaking records during a move", s: { mig: 3 } },
-      { t: "Making decisions on an incomplete picture", s: { d360: 3, dq: 1 } },
-      { t: "An AI tool giving staff or supporters wrong answers", s: { af: 3, dq: 1 } },
-      { t: "Staff giving up on Salesforce because the data is wrong", s: { dq: 3 } }
-    ]},
-    { q: "Where is this work at the moment?", a: [
-      { t: "Systems are live, but the connections are manual or fragile", s: { int: 3 } },
-      { t: "A move or upgrade is planned or already under way", s: { mig: 3, int: 1 } },
-      { t: "We collect data in lots of places and want to use it together", s: { d360: 3, int: 1 } },
-      { t: "We're exploring what AI could do for us", s: { af: 3 } },
-      { t: "We keep finding problems with what's already in Salesforce", s: { dq: 3, int: 1 } }
-    ]},
-    { q: "What does your team need most?", a: [
-      { t: "Fewer hours copying data between systems", s: { int: 3 } },
-      { t: "A safe path off an old system or data model", s: { mig: 3 } },
-      { t: "One reliable profile per person, across every source", s: { d360: 3, dq: 1 } },
-      { t: "Faster answers and less routine work", s: { af: 3, int: 1 } },
-      { t: "Records they can rely on", s: { dq: 3 } }
-    ]},
-    { q: "What would success look like first?", a: [
-      { t: "Updates appear in Salesforce on their own, once and only once", s: { int: 3, dq: 1 } },
-      { t: "Every record moved, counted and checked against the source", s: { mig: 3 } },
-      { t: "Reports and segments that combine all our data", s: { d360: 3 } },
-      { t: "An agent handling one real task accurately", s: { af: 3, dq: 1 } },
-      { t: "Duplicate counts going down and staying down", s: { dq: 3 } }
-    ]},
-    { q: "Which kind of help would suit you best?", key: "help", a: [
-      { t: "A fixed-scope review before we start", v: "review" },
-      { t: "Someone to deliver the project end to end", v: "project" },
-      { t: "A set number of hours each month", v: "support" },
-      { t: "Advice on what to do first", v: "advice" }
-    ]},
-    { q: "What should come first in this project?", a: [
-      { t: "Deciding how our systems should talk to each other", s: { int: 3 } },
-      { t: "Mapping old fields and records to the new model", s: { mig: 3 } },
-      { t: "Deciding how to match the same person across sources", s: { d360: 3, dq: 1 } },
-      { t: "Picking the first task an agent should take on", s: { af: 3 } },
-      { t: "Finding where bad data is coming from", s: { dq: 3, int: 1 } }
-    ]},
-    { q: "Which best describes your project?", a: [
-      { t: "Connecting two or more systems", s: { int: 3 } },
-      { t: "A one-time move with a go-live date", s: { mig: 3, dq: 1 } },
-      { t: "A unified data layer we'll build on", s: { d360: 3, int: 1 } },
-      { t: "An AI pilot", s: { af: 3 } },
-      { t: "A cleanup, and stopping it from happening again", s: { dq: 3 } }
-    ]},
-    { q: "Would expert help on this be useful right now?", key: "timing", a: [
-      { t: "Yes, we'd like to start within a month", v: "now" },
-      { t: "Soon, in the next few months", v: "soon" },
-      { t: "Later, in six months or more", v: "later" },
-      { t: "We're just exploring for now", v: "exploring" }
-    ]}
-  ];
-
-  var HELP = {
-    review: "A fixed-scope review is a good first step: I look at what you have and tell you what will go wrong before you start.",
-    project: "I take projects end to end, scoped and priced up front, with a short written update every week.",
-    support: "I offer a set number of hours a month, for orgs without a full-time Salesforce person.",
-    advice: "A short conversation is usually enough to know what to do first. I'm happy to have it either way."
-  };
-  var TIMING = {
-    now: "I have room for two clients, about 10 hours a week, so send me your result and we can find a time this week.",
-    soon: "Send me your result now and we can plan around your start date.",
-    later: "Send me your result whenever you're ready. The steps above are a good place to start in the meantime.",
-    exploring: "No pressure. If questions come up while you explore, send me your result and ask."
-  };
-
-  var EMAIL = "fasil@fasilhailu.com";
-
-  // Settings. Leave a value empty to switch that feature off.
-  var BOOKING_URL = "https://calendly.com/fasil-fasilhailu/30min";
-  var GOATCOUNTER = "fasilhailu";   // stats at https://fasilhailu.goatcounter.com
-  // Which Calendly booking question receives the quiz result: "a1" is the event's first
-  // custom question, "a2" the second, and so on. Leave empty to send no result.
-  var BOOKING_RESULT_FIELD = "a1";
-
-  // Visitor stats: GoatCounter counts the page view itself; quiz steps are sent as events.
-  // Events sent before its script has loaded wait in a queue.
-  var pending = [];
-  function track(name, title) {
-    if (!GOATCOUNTER) return;
-    var ev = { path: name, title: title || name, event: true };
-    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(ev);
-    else pending.push(ev);
-  }
-  if (GOATCOUNTER) {
-    var gc = document.createElement("script");
-    gc.async = true;
-    gc.src = "https://gc.zgo.at/count.js";
-    gc.setAttribute("data-goatcounter", "https://" + GOATCOUNTER + ".goatcounter.com/count");
-    gc.onload = function () { pending.splice(0).forEach(function (ev) { window.goatcounter.count(ev); }); };
-    document.head.appendChild(gc);
-  }
-
-  var $ = function (id) { return document.getElementById(id); };
-
-  // Theme button: flips between light and dark and remembers the choice on this device.
-  var themeBtn = $("theme"), darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
-  function isDark() {
-    var set = document.documentElement.getAttribute("data-theme");
-    return set ? set === "dark" : darkQuery.matches;
-  }
+  // Theme button, as on the consulting page: flips light/dark and remembers the choice on this device.
+  var themeBtn = document.getElementById("theme"), darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  function isDark() { var s = document.documentElement.getAttribute("data-theme"); return s ? s === "dark" : darkQuery.matches; }
   function labelTheme() { themeBtn.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode"); }
   themeBtn.addEventListener("click", function () {
     var next = isDark() ? "light" : "dark";
@@ -733,262 +203,9 @@ legend:focus,#r-title:focus{outline:none}
   });
   if (darkQuery.addEventListener) darkQuery.addEventListener("change", labelTheme);
   labelTheme();
-  if (BOOKING_URL) {
-    $("r-book").href = BOOKING_URL;
-    $("r-book").hidden = false;
-    document.querySelector(".cta").classList.add("has-book");
-    document.querySelectorAll(".book-link").forEach(function (a) { a.href = BOOKING_URL; });
-    document.querySelectorAll(".book-line").forEach(function (s) { s.hidden = false; });
-  }
-  var landing = $("landing"), app = $("app"), quiz = $("quiz"), result = $("result");
-  var answers = [];
-  var orders = [];
-  var current = 0;
-  var advanceTimer = null;
-
-  function show(el) {
-    landing.hidden = el !== landing;
-    app.hidden = el === landing;
-    quiz.hidden = el !== quiz;
-    result.hidden = el !== result;
-    window.scrollTo(0, 0);
-  }
-  // pushedQuiz: this page added the #quiz history entry itself, so going back is safe.
-  var pushedQuiz = false;
-  function goHome(fromPopstate) {
-    clearTimeout(advanceTimer);
-    show(landing);
-    if (fromPopstate === false || location.hash !== "#quiz") return;
-    if (pushedQuiz) { pushedQuiz = false; history.back(); }
-    else history.replaceState(null, "", location.pathname + location.search);
-  }
-  // Each run shows every question's answers in a fresh random order, kept while going back and forth.
-  function shuffleOrders() {
-    orders = QUESTIONS.map(function (item) {
-      var o = item.a.map(function (_, i) { return i; });
-      if (item.key) return o;
-      for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = o[i]; o[i] = o[j]; o[j] = x; }
-      return o;
-    });
-  }
-  var reached = -1;
-  function begin() { answers = []; current = 0; reached = -1; shuffleOrders(); show(quiz); track("quiz-start", "Quiz: started"); render(); }
-  function startQuiz() {
-    begin();
-    if (location.hash !== "#quiz") { history.pushState(null, "", "#quiz"); pushedQuiz = true; }
-  }
-  // The browser's back button returns from the quiz to the landing page.
-  window.addEventListener("popstate", function () {
-    if (location.hash !== "#quiz" && landing.hidden) { pushedQuiz = false; goHome(false); }
-    else if (location.hash === "#quiz" && app.hidden) { pushedQuiz = true; begin(); }
-  });
-
-  function render() {
-    var item = QUESTIONS[current];
-    $("progress-text").textContent = "Question " + (current + 1) + " of " + QUESTIONS.length;
-    $("bar").style.width = (current / QUESTIONS.length * 100) + "%";
-    $("q-title").textContent = item.q;
-    if (current > reached) { reached = current; track("quiz-q" + (current + 1), "Quiz: reached question " + (current + 1)); }
-    var box = $("q-options");
-    box.innerHTML = "";
-    orders[current].forEach(function (i, pos) {
-      var opt = item.a[i];
-      var label = document.createElement("label");
-      label.className = "option";
-      var input = document.createElement("input");
-      input.type = "radio";
-      input.name = "q" + current;
-      input.value = i;
-      if (answers[current] === i) input.checked = true;
-      // A click or Space chooses and moves on, including on the answer already chosen.
-      // Arrow keys only move the choice, so keyboard users can look before answering.
-      input.addEventListener("click", function () {
-        if (arrowNav) { arrowNav = false; choose(i); return; }
-        pick(i);
-      });
-      var key = document.createElement("span");
-      key.className = "key";
-      key.setAttribute("aria-hidden", "true");
-      key.textContent = String.fromCharCode(65 + pos);
-      var text = document.createElement("span");
-      text.textContent = opt.t;
-      label.appendChild(input);
-      label.appendChild(key);
-      label.appendChild(text);
-      box.appendChild(label);
-    });
-    $("back").style.visibility = "visible";
-    updateNext();
-    $("q-title").focus({ preventScroll: true });
-  }
-
-  var arrowNav = false;
-  function updateNext() {
-    var has = answers[current] != null;
-    $("next").hidden = !has;
-    $("q-hint").hidden = has;
-    $("next").textContent = current === QUESTIONS.length - 1 ? "See my result →" : "Next →";
-  }
-  function choose(i) { answers[current] = i; updateNext(); }
-  function advance() {
-    if (current < QUESTIONS.length - 1) { current++; render(); }
-    else finish();
-  }
-  function pick(i) {
-    answers[current] = i;
-    clearTimeout(advanceTimer);
-    advanceTimer = setTimeout(function () {
-      if (current < QUESTIONS.length - 1) { current++; render(); }
-      else finish();
-    }, 280);
-  }
-
-  function score() {
-    var got = {}, max = {};
-    ORDER.forEach(function (k) { got[k] = 0; max[k] = 0; });
-    QUESTIONS.forEach(function (item, qi) {
-      if (item.key) return;
-      ORDER.forEach(function (k) {
-        var best = 0;
-        item.a.forEach(function (opt) { best = Math.max(best, opt.s[k] || 0); });
-        max[k] += best;
-      });
-      var chosen = item.a[answers[qi]];
-      if (chosen) Object.keys(chosen.s).forEach(function (k) { got[k] += chosen.s[k]; });
-    });
-    var pct = {};
-    ORDER.forEach(function (k) { pct[k] = max[k] ? Math.round(got[k] / max[k] * 100) : 0; });
-    return pct;
-  }
-
-  function answerText(key, label) {
-    for (var i = 0; i < QUESTIONS.length; i++) {
-      if (QUESTIONS[i].key === key && answers[i] != null) return label + ": " + QUESTIONS[i].a[answers[i]].t;
-    }
-    return "";
-  }
-  function choice(key) {
-    for (var i = 0; i < QUESTIONS.length; i++) {
-      if (QUESTIONS[i].key === key && answers[i] != null) return QUESTIONS[i].a[answers[i]].v;
-    }
-    return null;
-  }
-
-  function finish() {
-    var pct = score();
-    var ranked = ORDER.slice().sort(function (a, b) { return pct[b] - pct[a]; });
-    var top = ranked[0], area = AREAS[top];
-
-    $("r-title").textContent = area.name;
-    $("r-summary").textContent = area.summary;
-
-    var list = $("r-scores");
-    list.innerHTML = "";
-    ranked.forEach(function (k) {
-      var li = document.createElement("li");
-      if (k === top) li.className = "best";
-      li.innerHTML = '<span class="name"></span><span class="track"><span class="fill"></span></span><span class="pct"></span>';
-      li.querySelector(".name").textContent = AREAS[k].name;
-      li.querySelector(".fill").style.width = pct[k] + "%";
-      li.querySelector(".pct").textContent = pct[k] + "%";
-      list.appendChild(li);
-    });
-
-    // Second area close behind, or AI and unification work on top of data that needs cleaning.
-    var note = $("r-note"), second = ranked[1];
-    if ((top === "af" || top === "d360") && pct.dq >= 20) {
-      note.innerHTML = "<strong>Data quality comes first.</strong> You also scored " + pct.dq + "% on Data Quality. " + (top === "af" ? "An agent will repeat whatever is wrong in your records" : "Unifying data multiplies whatever is wrong in each source") + ", so plan the cleanup as part of the project.";
-      note.hidden = false;
-    } else if (pct[second] >= pct[top] - 15 && pct[second] > 0) {
-      note.innerHTML = "<strong>Close behind: " + AREAS[second].name + " (" + pct[second] + "%).</strong> Your project likely touches both, and it's worth planning them together.";
-      note.hidden = false;
-    } else {
-      note.hidden = true;
-    }
-
-    var steps = $("r-steps");
-    steps.innerHTML = "";
-    area.steps.forEach(function (s) { var li = document.createElement("li"); li.textContent = s; steps.appendChild(li); });
-    $("r-proof").innerHTML = area.proof;
-
-    var help = choice("help"), timing = choice("timing");
-    $("r-cta-title").textContent = timing === "now" ? "Let's get started" : "Talk it through";
-    var ctaText = [HELP[help], TIMING[timing]].filter(Boolean).join(" ");
-    if (BOOKING_URL) ctaText = ctaText.replace(/send me your result/i, function (m) { return (m[0] === "S" ? "Book a call" : "book a call") + " or " + m.toLowerCase(); });
-    $("r-cta-text").textContent = ctaText;
-
-    var subject = "Quiz result: " + area.name;
-    var body = "Hi Fasil,\n\nI took the service-match quiz on your site. My best fit was " + area.name + ".\n\n" + summaryText(pct, ranked) + "\n\nA bit about our project:\n\n";
-    $("r-mail").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-
-    // The booking link carries a short version of the result into the Calendly question.
-    if (BOOKING_URL) {
-      var href = BOOKING_URL;
-      if (BOOKING_RESULT_FIELD) {
-        var brief = "Quiz best fit: " + area.name + " (" + pct[top] + "%). Then " +
-          ranked.slice(1).map(function (k) { return AREAS[k].name + " " + pct[k] + "%"; }).join(", ") + "." +
-          [answerText("help", "Help wanted"), answerText("timing", "Timing")].filter(Boolean).map(function (s) { return " " + s + "."; }).join("");
-        href += (href.indexOf("?") < 0 ? "?" : "&") + BOOKING_RESULT_FIELD + "=" + encodeURIComponent(brief);
-      }
-      $("r-book").href = href;
-    }
-
-    $("bar").style.width = "100%";
-    track("quiz-result-" + top, "Quiz: finished, best fit " + area.name);
-    show(result);
-    $("r-title").focus({ preventScroll: true });
-  }
-
-  function summaryText(pct, ranked) {
-    var lines = ["Scores: " + ranked.map(function (k) { return AREAS[k].name + " " + pct[k] + "%"; }).join(", "), "", "My answers:"];
-    QUESTIONS.forEach(function (item, i) {
-      if (answers[i] != null) lines.push("- " + item.q + " " + item.a[answers[i]].t);
-    });
-    return lines.join("\n");
-  }
-
-  document.querySelectorAll(".start").forEach(function (b) { b.addEventListener("click", startQuiz); });
-  $("to-home").addEventListener("click", function () { goHome(); });
-  $("home").addEventListener("click", function (e) { if (!app.hidden) { e.preventDefault(); goHome(); } });
-  $("back").addEventListener("click", function () {
-    clearTimeout(advanceTimer);
-    if (current === 0) { goHome(); return; }
-    current--; render();
-  });
-  $("restart").addEventListener("click", begin);
-  $("next").addEventListener("click", function () { clearTimeout(advanceTimer); if (answers[current] != null) advance(); });
-  $("q-options").addEventListener("keydown", function (e) {
-    if (/^Arrow/.test(e.key)) arrowNav = true;
-    else if (e.key === "Enter") { e.preventDefault(); var c = $("q-options").querySelector("input:checked"); if (c) pick(Number(c.value)); }
-  });
-
-  // Number and letter keys pick an answer while a question is showing.
-  document.addEventListener("keydown", function (e) {
-    if (app.hidden || quiz.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
-    var k = e.key.toUpperCase(), i = -1;
-    if (/^[1-9]$/.test(k)) i = Number(k) - 1;
-    else if (/^[A-I]$/.test(k)) i = k.charCodeAt(0) - 65;
-    if (i < 0 || i >= QUESTIONS[current].a.length) return;
-    var input = $("q-options").querySelectorAll("input")[i];
-    input.checked = true;
-    pick(orders[current][i]);
-  });
-
-  function copyText(text, button, label) {
-    var done = function () { button.textContent = "Copied"; setTimeout(function () { button.textContent = label; }, 1600); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
-  }
-  $("r-mail").addEventListener("click", function () { track("cta-email", "Result: emailed"); });
-  $("r-book").addEventListener("click", function () { track("cta-book", "Result: booked a call"); });
-  document.querySelectorAll(".book-link").forEach(function (a) { a.addEventListener("click", function () { track("footer-book", "Footer: booked a call"); }); });
-  $("r-copy").addEventListener("click", function () {
-    track("cta-copy", "Result: copied answers");
-    var pct = score();
-    var ranked = ORDER.slice().sort(function (a, b) { return pct[b] - pct[a]; });
-    copyText("Best fit: " + AREAS[ranked[0]].name + "\n" + summaryText(pct, ranked), this, "Copy my answers");
-  });
-  if (location.hash === "#quiz") begin();
 })();
 </script>
+<!-- Visitor stats: GoatCounter, cookieless page counts (same account as the consulting page). -->
+<script data-goatcounter="https://fasilhailu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
